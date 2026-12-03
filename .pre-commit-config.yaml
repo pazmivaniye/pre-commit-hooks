@@ -18,7 +18,7 @@ repos:
         name: flake8
         description: Run style checker
         entry: flake8
-        language: system
+        language: unsupported
         types:
           - python
         args:
@@ -28,21 +28,15 @@ repos:
       - id: dead
         name: dead
         description: Check for unused code
-        entry: bash
-        language: system
-        pass_filenames: false
+        entry: pre-commit hazmat n1 dead --files --
+        language: unsupported
         types:
           - python
-        args:
-           - -c
-           - >-
-             err=0; for n in */*.py; do dead --files "^$n$" || err=1; done; exit
-             "$err"
       - id: mypy
         name: mypy
         description: Run type checker
         entry: mypy
-        language: system
+        language: unsupported
         pass_filenames: false
         types:
           - python
@@ -57,7 +51,7 @@ repos:
         name: test
         description: Run test program
         entry: test/test.py
-        language: system
+        language: unsupported_script
         pass_filenames: false
         always_run: true
         fail_fast: true
@@ -65,35 +59,35 @@ repos:
         name: check chars
         description: Mark lines containing invalid characters
         entry: src/check_chars.py
-        language: system
+        language: unsupported_script
         types:
           - text
       - id: check-filenames
         name: check filenames
         description: Check for unsafe filenames
         entry: src/check_filenames.py
-        language: system
+        language: unsupported_script
         types:
           - file
       - id: check-line-length
         name: check line length
         description: Mark lines longer than 80 characters
         entry: src/check_line_length.py
-        language: system
+        language: unsupported_script
         types:
           - text
       - id: check-python-quotes
         name: check python quotes
         description: Check for use of double quotes for Python string literals
         entry: src/check_python_quotes.py
-        language: system
+        language: unsupported_script
         types:
           - python
       - id: fix-leading-spaces
         name: fix leading spaces
         description: Make sure that each line begins with a multiple of 4 spaces
         entry: src/fix_leading_spaces.py
-        language: system
+        language: unsupported_script
         types:
           - text
         exclude_types:
