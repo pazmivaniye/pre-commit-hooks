@@ -98,4 +98,4 @@ def main(args: _typing.Sequence[str] | None = None, /) -> int:
 if __name__ == '__main__':
     if hasattr(_signal, 'SIGPIPE'):
         _signal.signal(_signal.SIGPIPE, _signal.SIG_DFL)
-    _sys.exit(main())
+    raise SystemExit(main())

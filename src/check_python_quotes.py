@@ -12,7 +12,7 @@ import signal as _signal
 import sys as _sys
 import typing as _typing
 
-_ignorePattern = '\\s*(#|""")'
+_ignore_pattern = '\\s*(#|""")'
 
 def _cout(msg: str, /) -> None:
     """Write to stdout and flush.
@@ -63,19 +63,19 @@ def main(args: _typing.Sequence[str] | None = None, /) -> int:
     for path in paths:
         if verbose:
             _cout('Checking "%s"'%(path))
-        with open(path) as inFile:
+        with open(path) as in_file:
             num = 0
-            for line in inFile:
+            for line in in_file:
                 num += 1
                 line = line.rstrip('\n')
-                if not line or _re.match(_ignorePattern, line):
+                if not line or _re.match(_ignore_pattern, line):
                     continue
                 line = _re.sub('\\s#.*$', '', line)
-                firstDouble = line.find('\"')
-                if firstDouble < 0:
+                first_double = line.find('\"')
+                if first_double < 0:
                     continue
-                firstSingle = line.find('\'')
-                if firstSingle < 0 or firstSingle > firstDouble:
+                first_single = line.find('\'')
+                if first_single < 0 or first_single > first_double:
                     failed = True
                     _cerr('%s:%i: %s'%(path, num, line))
     return int(failed)
@@ -83,4 +83,4 @@ def main(args: _typing.Sequence[str] | None = None, /) -> int:
 if __name__ == '__main__':
     if hasattr(_signal, 'SIGPIPE'):
         _signal.signal(_signal.SIGPIPE, _signal.SIG_DFL)
-    _sys.exit(main())
+    raise SystemExit(main())

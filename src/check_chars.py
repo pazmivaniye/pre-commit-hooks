@@ -98,9 +98,9 @@ def main(args: _typing.Sequence[str] | None = None, /) -> int:
     for path in paths:
         if verbose:
             _cout('Checking "%s"'%(path))
-        with open(path) as inFile:
+        with open(path) as in_file:
             num = 0
-            for line in inFile:
+            for line in in_file:
                 num += 1
                 line = line.rstrip('\n')
                 if _re.search('[^ -~]', line):
@@ -112,4 +112,4 @@ def main(args: _typing.Sequence[str] | None = None, /) -> int:
 if __name__ == '__main__':
     if hasattr(_signal, 'SIGPIPE'):
         _signal.signal(_signal.SIGPIPE, _signal.SIG_DFL)
-    _sys.exit(main())
+    raise SystemExit(main())

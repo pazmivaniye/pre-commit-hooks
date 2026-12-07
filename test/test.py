@@ -49,48 +49,48 @@ def main(args: _typing.Sequence[str] | None = None, /) -> int:
         _cerr('ValueError: This program does not accept arguments.')
         return 1
 
-    testDir = _pathlib.Path(__file__).parent.resolve()
-    rootDir = testDir.parent
-    srcDir = rootDir / 'src'
-    _sys.path.insert(0, str(srcDir))
+    test_dir = _pathlib.Path(__file__).parent.resolve()
+    root_dir = test_dir.parent
+    src_dir = root_dir / 'src'
+    _sys.path.insert(0, str(src_dir))
 
-    with open(testDir / 'tests.json') as inFile:
-        tests = _json.load(inFile)
+    with open(test_dir / 'tests.json') as in_file:
+        tests = _json.load(in_file)
 
-    tempDir = testDir / 'temp'
-    _cout('Creating "%s"'%(tempDir))
-    tempDir.mkdir(exist_ok = True)
+    temp_dir = test_dir / 'temp'
+    _cout('Creating "%s"'%(temp_dir))
+    temp_dir.mkdir(exist_ok = True)
 
-    for scriptName in tests:
-        _cout('Testing hook %s'%(scriptName))
-        module = _importlib.import_module(scriptName)
+    for script_name in tests:
+        _cout('Testing hook %s'%(script_name))
+        module = _importlib.import_module(script_name)
         paths = []
-        for fileName in tests[scriptName]['files']:
-            paths.append(tempDir / fileName)
-            if tests[scriptName]['files'][fileName] is not None:
+        for file_name in tests[script_name]['files']:
+            paths.append(temp_dir / file_name)
+            if tests[script_name]['files'][file_name] is not None:
                 _cout('Creating "%s"'%(paths[-1]))
-                with open(paths[-1], 'w') as outFile:
-                    outFile.write(tests[scriptName]['files'][fileName])
+                with open(paths[-1], 'w') as out_file:
+                    out_file.write(tests[script_name]['files'][file_name])
         try:
             ret = module.main(['-v'] + [str(n) for n in paths])
         except Exception as e:
             _cerr('%s: Uncaught exception in hook %s: %s'%(type(e).__name__,
-                scriptName, e))
+                script_name, e))
             return 1
         else:
-            if ret != tests[scriptName]['ret']:
+            if ret != tests[script_name]['ret']:
                 _cerr('ValueError: Expected return value %i for hook %s but got'
-                    ' %i.'%(tests[scriptName]['ret'], scriptName, ret))
+                    ' %i.'%(tests[script_name]['ret'], script_name, ret))
                 return 1
 
-    _cout('Removing "%s"'%(tempDir))
-    for n in tempDir.iterdir():
+    _cout('Removing "%s"'%(temp_dir))
+    for n in temp_dir.iterdir():
         n.unlink()
-    tempDir.rmdir()
+    temp_dir.rmdir()
 
     return 0
 
 if __name__ == '__main__':
     if hasattr(_signal, 'SIGPIPE'):
         _signal.signal(_signal.SIGPIPE, _signal.SIG_DFL)
-    _sys.exit(main())
+    raise SystemExit(main())

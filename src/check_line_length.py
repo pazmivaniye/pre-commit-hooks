@@ -7,8 +7,8 @@ import signal as _signal
 import sys as _sys
 import typing as _typing
 
-_maxLen = 80
-_tabLen = 8
+_max_len = 80
+_tab_len = 8
 
 def _cout(msg: str, /) -> None:
     """Write to stdout and flush.
@@ -58,23 +58,23 @@ def main(args: _typing.Sequence[str] | None = None, /) -> int:
     for path in paths:
         if verbose:
             _cout('Checking "%s"'%(path))
-        with open(path) as inFile:
+        with open(path) as in_file:
             num = 0
-            for line in inFile:
+            for line in in_file:
                 num += 1
                 line = line[0:-1]
-                curLen = 0
+                cur_len = 0
                 for n in line:
                     if n == '\t':
-                        curLen += _tabLen
+                        cur_len += _tab_len
                     else:
-                        curLen += 1
-                    if curLen > _maxLen:
+                        cur_len += 1
+                    if cur_len > _max_len:
                         failed = True
                         fmt = '%s:%i:%s'
-                        if len(line) > _maxLen + 3:
+                        if len(line) > _max_len + 3:
                             fmt += '...'
-                            line = line[0:_maxLen]
+                            line = line[0:_max_len]
                         _cerr(fmt%(path, num, line))
                         break
     return int(failed)
@@ -82,4 +82,4 @@ def main(args: _typing.Sequence[str] | None = None, /) -> int:
 if __name__ == '__main__':
     if hasattr(_signal, 'SIGPIPE'):
         _signal.signal(_signal.SIGPIPE, _signal.SIG_DFL)
-    _sys.exit(main())
+    raise SystemExit(main())

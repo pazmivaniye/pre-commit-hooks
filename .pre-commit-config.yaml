@@ -42,7 +42,7 @@ repos:
           - python
         args:
           - --python-version
-          - '3.14'
+          - '3.15'
           - --strict
           - --follow-untyped-imports
           - test
